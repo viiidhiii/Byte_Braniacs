@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meridian General Hospital — Book an Appointment</title>
+<meta name="description" content="Multi-specialty hospital care. Find your department and book an appointment in minutes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F5F4D2;
+    --cream-dark:#ECE9AE;
+    --blue:#4A6FE5;
+    --blue-deep:#2F4FC0;
+    --teal:#1FAE8E;
+    --gold:#F4B63F;
+    --coral:#F13C3C;
+    --ink:#1C1C1C;
+    --ink-soft:#4a4a42;
+    --paper:#FFFEF4;
+    --radius:18px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Manrope',sans-serif;
+    font-weight:800;
+    letter-spacing:-0.01em;
+    margin:0;
+  }
+  .mono{
+    font-family:'Space Mono',monospace;
+  }
+  a{color:inherit;}
+  img,svg{display:block;max-width:100%;}
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+  :focus-visible{
+    outline:3px solid var(--blue-deep);
+    outline-offset:2px;
+  }
+
+  /* ---------- dot tagging system (signature device) ---------- */
+  .dept-dot{
+    display:inline-block;
+    width:10px;height:10px;
+    border-radius:50%;
+    flex-shrink:0;
+    box-shadow:0 0 0 3px rgba(0,0,0,0.05);
+  }
+  .dot-cardio{background:var(--coral);}
+  .dot-peds{background:var(--gold);}
+  .dot-ortho{background:var(--blue);}
+  .dot-neuro{background:var(--teal);}
+  .dot-derm{background:#B67FE0;}
+  .dot-gen{background:#6B7280;}
+
+  /* ---------- nav ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(245,244,210,0.9);
+    backdrop-filter:blur(8px);
+    border-bottom:2px solid var(--ink);
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 0;
+  }
+  .brand{
+    display:flex;align-items:center;gap:10px;
+    font-size:19px;font-weight:800;
+  }
+  .brand svg{width:30px;height:30px;}
+  .nav-links{
+    display:flex;gap:28px;align-items:center;
+    font-size:15px;font-weight:500;
+  }
+  .nav-links a{text-decoration:none;opacity:0.8;transition:opacity .15s;}
+  .nav-links a:hover{opacity:1;}
+  .emergency-tag{
+    display:flex;align-items:center;gap:8px;
+    background:var(--coral);color:#fff;
+    padding:8px 16px;border-radius:100px;
+    font-size:14px;font-weight:700;
+    text-decoration:none;
+    box-shadow:0 2px 0 rgba(0,0,0,0.2);
+  }
+  .emergency-tag:hover{background:#d92e2e;}
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding:64px 0 80px;
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:56px;
+    align-items:center;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:'Space Mono',monospace;
+    font-size:12.5px;letter-spacing:0.06em;text-transform:uppercase;
+    background:var(--cream-dark);
+    border:1.5px solid var(--ink);
+    padding:6px 12px;border-radius:100px;
+    margin-bottom:20px;
+  }
+  .hero h1{
+    font-size:clamp(38px,5vw,58px);
+    line-height:1.03;
+    margin-bottom:20px;
+  }
+  .hero h1 span{color:var(--blue);}
+  .hero p.lede{
+    font-size:18px;line-height:1.55;color:var(--ink-soft);
+    max-width:46ch;margin-bottom:28px;
+  }
+  .hero-stats{
+    display:flex;gap:28px;margin-top:32px;
+    flex-wrap:wrap;
+  }
+  .stat{min-width:110px;}
+  .stat .num{
+    font-family:'Manrope';font-weight:800;font-size:26px;color:var(--blue-deep);
+  }
+  .stat .lbl{
+    font-size:12.5px;color:var(--ink-soft);
+    font-family:'Space Mono';
+  }
+
+  /* ---------- booking card ---------- */
+  .booking-card{
+    background:var(--paper);
+    border:2px solid var(--ink);
+    border-radius:var(--radius);
+    padding:28px;
+    box-shadow:8px 8px 0 var(--blue);
+  }
+  .booking-card h3{font-size:20px;margin-bottom:4px;}
+  .booking-card .sub{font-size:14px;color:var(--ink-soft);margin-bottom:20px;}
+  .field{margin-bottom:16px;}
+  .field label{
+    display:block;font-size:13px;font-weight:600;margin-bottom:6px;
+  }
+  .field select, .field input{
+    width:100%;
+    padding:12px 14px;
+    border:1.5px solid #d8d6ad;
+    border-radius:10px;
+    font-family:'Inter';font-size:15px;
+    background:#fffef8;
+  }
+  .field select:focus, .field input:focus{
+    border-color:var(--blue);
+  }
+  .btn-primary{
+    width:100%;
+    background:var(--blue);
+    color:#fff;
+    border:2px solid var(--ink);
+    padding:14px;
+    border-radius:12px;
+    font-family:'Manrope';font-weight:800;font-size:16px;
+    cursor:pointer;
+    box-shadow:0 3px 0 var(--blue-deep);
+    transition:transform .1s;
+  }
+  .btn-primary:hover{transform:translateY(-1px);}
+  .btn-primary:active{transform:translateY(2px);box-shadow:none;}
+  .confirm-msg{
+    display:none;
+    margin-top:14px;
+    padding:12px 14px;
+    background:#e8f7f1;
+    border:1.5px solid var(--teal);
+    border-radius:10px;
+    font-size:14px;
+  }
+  .confirm-msg.show{display:block;}
+
+  /* ---------- section shell ---------- */
+  section{padding:70px 0;}
+  .section-head{
+    display:flex;justify-content:space-between;align-items:flex-end;
+    margin-bottom:38px;flex-wrap:wrap;gap:16px;
+  }
+  .section-head h2{font-size:clamp(28px,3.4vw,38px);}
+  .section-head p{color:var(--ink-soft);font-size:15px;max-width:40ch;}
+
+  /* ---------- departments (directory board) ---------- */
+  .directory{
+    background:var(--cream-dark);
+    border-radius:24px;
+    padding:8px;
+  }
+  .dept-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:8px;
+  }
+  .dept-card{
+    background:var(--paper);
+    border-radius:16px;
+    padding:22px;
+    display:flex;flex-direction:column;gap:10px;
+    border:1.5px solid transparent;
+    transition:border-color .15s, transform .15s;
+    cursor:pointer;
+  }
+  .dept-card:hover{border-color:var(--ink);transform:translateY(-3px);}
+  .dept-top{display:flex;align-items:center;gap:10px;}
+  .dept-card h3{font-size:17px;}
+  .dept-card p{font-size:13.5px;color:var(--ink-soft);margin:0;line-height:1.5;}
+  .dept-wait{
+    font-family:'Space Mono';font-size:11.5px;
+    color:var(--ink-soft);
+    margin-top:auto;
+  }
+
+  /* ---------- doctors ---------- */
+  .doc-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+  }
+  .doc-card{
+    background:var(--paper);
+    border:1.5px solid var(--cream-dark);
+    border-radius:16px;
+    padding:18px;
+    text-align:left;
+  }
+  .doc-avatar{
+    width:100%;aspect-ratio:1;
+    border-radius:12px;
+    background:var(--cream-dark);
+    margin-bottom:12px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .doc-avatar svg{width:52%;height:52%;}
+  .doc-card h4{font-family:'Manrope';font-weight:700;font-size:15.5px;margin-bottom:2px;}
+  .doc-card .role{font-size:12.5px;color:var(--ink-soft);margin-bottom:8px;display:flex;align-items:center;gap:6px;}
+  .doc-card .avail{font-family:'Space Mono';font-size:11px;color:var(--teal);}
+
+  /* ---------- trust strip ---------- */
+  .trust-strip{
+    background:var(--ink);
+    color:var(--cream);
+    padding:0;
+  }
+  .trust-strip .wrap{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    padding:44px 32px;gap:20px;
+  }
+  .trust-item .num{font-family:'Manrope';font-weight:800;font-size:32px;color:var(--gold);}
+  .trust-item .lbl{font-size:13px;opacity:0.75;font-family:'Space Mono';margin-top:4px;}
+
+  /* ---------- testimonials ---------- */
+  .testi-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+  }
+  .testi-card{
+    background:var(--paper);
+    border-radius:16px;
+    padding:24px;
+    border:1.5px solid var(--cream-dark);
+  }
+  .testi-card p{font-size:14.5px;line-height:1.6;color:var(--ink-soft);margin-bottom:16px;}
+  .testi-who{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;}
+
+  /* ---------- footer / full appointment form ---------- */
+  footer{
+    background:var(--cream-dark);
+    padding-top:70px;
+  }
+  .footer-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:56px;
+    padding-bottom:50px;
+  }
+  .foot-form .field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .foot-contact h3{font-size:22px;margin-bottom:18px;}
+  .contact-line{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:15px;}
+  .contact-line svg{width:20px;height:20px;flex-shrink:0;}
+  .foot-emergency{
+    margin-top:22px;
+    background:var(--coral);
+    color:#fff;
+    border-radius:14px;
+    padding:18px 20px;
+  }
+  .foot-emergency .num{font-family:'Manrope';font-weight:800;font-size:22px;}
+  .bottom-bar{
+    border-top:1.5px solid #d8d6ad;
+    padding:22px 0;
+    display:flex;justify-content:space-between;
+    font-size:13px;color:var(--ink-soft);
+    flex-wrap:wrap;gap:10px;
+  }
+
+  @media (max-width: 880px){
+    .hero{grid-template-columns:1fr;}
+    .dept-grid{grid-template-columns:repeat(2,1fr);}
+    .doc-grid{grid-template-columns:repeat(2,1fr);}
+    .trust-strip .wrap{grid-template-columns:repeat(2,1fr);}
+    .testi-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr;}
+    .foot-form .field-row{grid-template-columns:1fr;}
+    .nav-links{display:none;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand">
+      <svg viewBox="0 0 40 40" fill="none">
+        <circle cx="20" cy="20" r="18" stroke="#1C1C1C" stroke-width="2.5" fill="#4A6FE5"/>
+        <path d="M20 11V29M11 20H29" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      Meridian General Hospital
+    </div>
+    <nav class="nav-links">
+      <a href="#departments">Departments</a>
+      <a href="#doctors">Doctors</a>
+      <a href="#reviews">Patient stories</a>
+      <a href="#book">Book now</a>
+    </nav>
+    <a class="emergency-tag" href="tel:+911234567890">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.36 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Emergency: 108
+    </a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap" style="display:grid;grid-template-columns:1.1fr 0.9fr;gap:56px;align-items:center;">
+    <div>
+      <div class="eyebrow">
+        <span class="dept-dot dot-gen"></span> Multi-specialty care, one hospital
+      </div>
+      <h1>Get seen by the <span>right specialist</span>, not just the next available one.</h1>
+      <p class="lede">Meridian General brings 14 departments, 60+ specialists and same-week appointments under one roof — so you spend less time searching and more time being seen.</p>
+      <div class="hero-stats">
+        <div class="stat"><div class="num">14</div><div class="lbl">DEPARTMENTS</div></div>
+        <div class="stat"><div class="num">60+</div><div class="lbl">SPECIALISTS</div></div>
+        <div class="stat"><div class="num">24/7</div><div class="lbl">EMERGENCY CARE</div></div>
+      </div>
+    </div>
+
+    <div class="booking-card" id="book">
+      <h3>Book an appointment</h3>
+      <div class="sub">Most patients get a slot within 48 hours.</div>
+      <form id="bookingForm">
+        <div class="field">
+          <label for="dept">Department</label>
+          <select id="dept" required>
+            <option value="">Select a department</option>
+            <option>Cardiology</option>
+            <option>Pediatrics</option>
+            <option>Orthopedics</option>
+            <option>Neurology</option>
+            <option>Dermatology</option>
+            <option>General Medicine</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="pname">Full name</label>
+          <input type="text" id="pname" placeholder="e.g. Aditi Rao" required>
+        </div>
+        <div class="field">
+          <label for="pphone">Phone number</label>
+          <input type="tel" id="pphone" placeholder="+91 XXXXX XXXXX" required>
+        </div>
+        <div class="field">
+          <label for="pdate">Preferred date</label>
+          <input type="date" id="pdate" required>
+        </div>
+        <button class="btn-primary" type="submit">Request appointment</button>
+      </form>
+      <div class="confirm-msg" id="confirmMsg">
+        Request received. Our care coordinators will call you within 2 hours to confirm your slot.
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="trust-strip">
+  <div class="wrap">
+    <div class="trust-item"><div class="num">32</div><div class="lbl">YEARS IN SERVICE</div></div>
+    <div class="trust-item"><div class="num">180</div><div class="lbl">BEDS</div></div>
+    <div class="trust-item"><div class="num">40K+</div><div class="lbl">PATIENTS TREATED / YR</div></div>
+    <div class="trust-item"><div class="num">4.8</div><div class="lbl">AVG. PATIENT RATING</div></div>
+  </div>
+</div>
+
+<section id="departments">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2>Find your department</h2>
+        <p>Every department is color-tagged on our directory — the same tag follows you from booking to the ward.</p>
+      </div>
+    </div>
+    <div class="directory">
+      <div class="dept-grid">
+        <div class="dept-card">
+          <div class="dept-top"><span class="dept-dot dot-cardio"></span><h3>Cardiology</h3></div>
+          <p>Heart screenings, angioplasty, and long-term cardiac care.</p>
+          <div class="dept-wait">AVG. WAIT: 2 DAYS</div>
+        </div>
+        <div class="dept-card">
+          <div class="dept-top"><span class="dept-dot dot-peds"></span><h3>Pediatrics</h3></div>
+          <p>Newborn to teen care, vaccinations, and growth checkups.</p>
+          <div class="dept-wait">AVG. WAIT: 1 DAY</div>
+        </div>
+        <div class="dept-card">
+          <div class="dept-top"><span class="dept-dot dot-ortho"></span><h3>Orthopedics</h3></div>
+          <p>Joint, spine and sports injury treatment and rehab.</p>
+          <div class="dept-wait">AVG. WAIT: 3 DAYS</div>
+        </div>
+        <div class="dept-card">
+          <div class="dept-top"><span class="dept-dot dot-neuro"></span><h3>Neurology</h3></div>
+          <p>Stroke care, migraine management, and nerve disorders.</p>
+          <div class="dept-wait">AVG. WAIT: 4 DAYS</div>
+        </div>
+        <div class="dept-card">
+          <div class="dept-top"><span class="dept-dot dot-derm"></span><h3>Dermatology</h3></div>
+          <p>Skin, hair and allergy consultations for all ages.</p>
+          <div class="dept-wait">AVG. WAIT: 2 DAYS</div>
+        </div>
+        <div class="dept-card">
+          <div class="dept-top"><span class="dept-dot dot-gen"></span><h3>General Medicine</h3></div>
+          <p>Everyday illness, checkups, and referrals to specialists.</p>
+          <div class="dept-wait">AVG. WAIT: SAME DAY</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="doctors">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2>Meet a few of our specialists</h2>
+        <p>Each doctor's tag matches their department, so you always know who you're booking.</p>
+      </div>
+    </div>
+    <div class="doc-grid">
+      <div class="doc-card">
+        <div class="doc-avatar"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="#1C1C1C" stroke-width="1.6"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6" stroke="#1C1C1C" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+        <h4>Dr. Meera Kulkarni</h4>
+        <div class="role"><span class="dept-dot dot-cardio"></span>Cardiology</div>
+        <div class="avail">NEXT SLOT: TOMORROW</div>
+      </div>
+      <div class="doc-card">
+        <div class="doc-avatar"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="#1C1C1C" stroke-width="1.6"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6" stroke="#1C1C1C" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+        <h4>Dr. Rohan Shah</h4>
+        <div class="role"><span class="dept-dot dot-peds"></span>Pediatrics</div>
+        <div class="avail">NEXT SLOT: TODAY</div>
+      </div>
+      <div class="doc-card">
+        <div class="doc-avatar"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="#1C1C1C" stroke-width="1.6"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6" stroke="#1C1C1C" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+        <h4>Dr. Anjali Verma</h4>
+        <div class="role"><span class="dept-dot dot-ortho"></span>Orthopedics</div>
+        <div class="avail">NEXT SLOT: IN 3 DAYS</div>
+      </div>
+      <div class="doc-card">
+        <div class="doc-avatar"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="#1C1C1C" stroke-width="1.6"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6" stroke="#1C1C1C" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+        <h4>Dr. Imran Sheikh</h4>
+        <div class="role"><span class="dept-dot dot-neuro"></span>Neurology</div>
+        <div class="avail">NEXT SLOT: IN 4 DAYS</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2>What patients are saying</h2>
+      </div>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <p>"Booked a cardiology appointment in the evening and was seen the next morning. Coordinator called ahead with prep instructions."</p>
+        <div class="testi-who"><span class="dept-dot dot-cardio"></span> Sandeep P., Cardiology patient</div>
+      </div>
+      <div class="testi-card">
+        <p>"The pediatric team was patient with my daughter and explained every step. Never felt rushed."</p>
+        <div class="testi-who"><span class="dept-dot dot-peds"></span> Farah K., Pediatrics patient</div>
+      </div>
+      <div class="testi-card">
+        <p>"Post-surgery physiotherapy was scheduled in the same visit — saved me a second trip across town."</p>
+        <div class="testi-who"><span class="dept-dot dot-ortho"></span> Vikram N., Orthopedics patient</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-grid">
+    <div class="foot-form">
+      <h3 style="font-size:22px;margin-bottom:6px;">Still deciding? Request a callback</h3>
+      <p style="color:var(--ink-soft);font-size:14.5px;margin-bottom:20px;">A care coordinator will help you pick the right department.</p>
+      <form id="callbackForm">
+        <div class="field-row">
+          <div class="field"><label for="cname">Name</label><input type="text" id="cname" required></div>
+          <div class="field"><label for="cphone">Phone</label><input type="tel" id="cphone" required></div>
+        </div>
+        <div class="field"><label for="cnote">What's this about? (optional)</label><input type="text" id="cnote" placeholder="e.g. knee pain, follow-up visit"></div>
+        <button class="btn-primary" type="submit" style="width:auto;padding:12px 26px;">Request callback</button>
+        <div class="confirm-msg" id="callbackConfirm">Thanks — we'll call you back shortly.</div>
+      </form>
+    </div>
+    <div class="foot-contact">
+      <h3>Visit or reach us</h3>
+      <div class="contact-line">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z" stroke="#1C1C1C" stroke-width="1.6"/><circle cx="12" cy="10" r="3" stroke="#1C1C1C" stroke-width="1.6"/></svg>
+        142 Ridgeway Road, Mumbai 400051
+      </div>
+      <div class="contact-line">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.36 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" stroke="#1C1C1C" stroke-width="1.6"/></svg>
+        +91 XXXXX XXXXX
+      </div>
+      <div class="contact-line">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 4h16v16H4z" stroke="#1C1C1C" stroke-width="1.6"/><path d="M4 6l8 7 8-7" stroke="#1C1C1C" stroke-width="1.6"/></svg>
+        care@meridiangeneral.example
+      </div>
+      <div class="foot-emergency">
+        <div class="lbl mono" style="font-size:12px;opacity:0.85;">EMERGENCY LINE — 24/7</div>
+        <div class="num">108 / +91 XXXXX XXXXX</div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap bottom-bar">
+    <div>© 2026 Meridian General Hospital</div>
+    <div>This is a sample layout — replace placeholder details before going live.</div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('bookingForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    document.getElementById('confirmMsg').classList.add('show');
+  });
+  document.getElementById('callbackForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    document.getElementById('callbackConfirm').classList.add('show');
+  });
+</script>
+
+</body>
+</html>
